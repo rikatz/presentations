@@ -9,7 +9,7 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# No GITHUB_TOKEN permissions by default; the deploy job grants only what it needs
+# No GITHUB_TOKEN permissions by default; each job grants only what it needs
 permissions: {}
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
@@ -19,16 +19,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    name: Deploy to GitHub Pages
+  build:
+    name: Build site
     permissions:
       contents: read # check out the repository
-      pages: write # deploy to GitHub Pages
-      id-token: write # OIDC token that actions/deploy-pages uses to verify the deployment
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read # actions/configure-pages reads the Pages site settings
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -55,6 +50,19 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+
+  # A separate job: deploy-pages can miss an artifact uploaded moments earlier (actions/deploy-pages#451)
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    permissions:
+      pages: write # deploy to GitHub Pages
+      id-token: write # OIDC token that actions/deploy-pages uses to verify the deployment
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
