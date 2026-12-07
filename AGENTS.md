@@ -59,6 +59,7 @@ Layouts, set in `slides.md`:
 | Content | `##` title, an optional `###` right after it (the red subheading), then a paragraph, bullets, a table, code or a quote. All left-aligned. |
 | Section label | `<p class="marker">Name</p>`, a small red label. On content slides it sits above the title without moving it; on title and divider slides, put it first and it sits above the heading. |
 | Headline number | `<p class="big">3.2×</p>` (red, large), then `<p class="muted">…</p>` for context. |
+| Flow | `<div class="flow">` with one `<div>` per box, in order: each box draws the arrow that points to it. Box classes: `accent` (red), `off` (dashed, for something proposed or not built), `back` (its arrow points left), `fragment` (appears on the next step, with its arrow). A `<small>` in a box is a gray second line. Up to about 5 boxes. |
 | Quote | `>` with the quote, a blank `>` line, then `> — Name, Role`; the last paragraph is styled as the attribution. |
 | Dark slide | `<!-- .slide: data-background-color="#292929" -->`. reveal.js marks dark backgrounds, and the theme switches text to white. |
 

@@ -9,6 +9,7 @@ How decks must be structured and written is in [`AGENTS.md`](AGENTS.md).
 | Deck | Source |
 | --- | --- |
 | coraza-rs: progress report | [`coraza-rs-owasp/`](coraza-rs-owasp/) |
+| mod_security, but fancier: um WAF para o OpenShift | [`mod-security-but-fancier/`](mod-security-but-fancier/) |
 
 ## Layout
 

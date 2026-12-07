@@ -79,6 +79,21 @@ Code uses the highlight plugin's monokai style.
 
 --
 
+## A flow
+
+<div class="flow">
+  <div>Client</div>
+  <div class="accent">Filter<small>checks each request</small></div>
+  <div class="fragment">Backend</div>
+  <div class="off back fragment">Controller<small>proposed</small></div>
+</div>
+
+Note:
+Flow: div.flow with one div per box; each box draws the arrow that points to it.
+Box classes: accent (red), off (dashed, not built yet), back (arrow points left), fragment (appears on the next step, with its arrow).
+
+--
+
 ## A quote
 
 > A short quote that makes one point, in the speaker's own words.
