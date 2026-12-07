@@ -1,0 +1,350 @@
+/*
+ * "red": a reveal.js theme. White slides, near-black text, one red accent.
+ * Use it instead of a reveal.js theme: <link rel="stylesheet" href="../themes/red.css" />
+ * and initialize Reveal with center: false (slides with class "center" still center vertically).
+ * Example deck: themes/red-example/.
+ *
+ * Grid (1280 × 720): frame lines at x = 56; every slide's content starts at x = 112 (--red-edge)
+ * and ends 112 px from the right; content-slide titles always start at y = 112.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,700;1,500&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap");
+
+:root {
+	--red-accent: #ee0000;
+	--red-ink: #151515;
+	--red-gray: #6a6e73;
+	--red-line: #d2d2d2;
+	--red-stripe: #f5f5f5;
+	--red-link: #0066cc;
+	--red-edge: 112px;
+	--red-top: 112px;
+	--red-measure: 34em;
+
+	--r-background: #ffffff;
+	--r-background-color: #ffffff;
+	--r-main-font: "Red Hat Text", "Helvetica Neue", Arial, sans-serif;
+	--r-main-font-size: 28px;
+	--r-main-color: var(--red-ink);
+	--r-block-margin: 24px;
+	--r-heading-margin: 0 0 24px 0;
+	--r-heading-font: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
+	--r-heading-color: var(--red-ink);
+	--r-heading-line-height: 1.15;
+	--r-heading-letter-spacing: -0.01em;
+	--r-heading-text-transform: none;
+	--r-heading-text-shadow: none;
+	--r-heading-font-weight: 400;
+	--r-heading1-text-shadow: none;
+	--r-heading1-size: 2.4em;
+	--r-heading2-size: 1.65em;
+	--r-heading3-size: 1.05em;
+	--r-heading4-size: 1em;
+	--r-code-font: "Red Hat Mono", ui-monospace, monospace;
+	--r-link-color: var(--red-link);
+	--r-link-color-dark: #004d99;
+	--r-link-color-hover: #004d99;
+	--r-selection-background-color: var(--red-accent);
+	--r-selection-color: #ffffff;
+	--r-overlay-element-bg-color: 0 0 0;
+	--r-overlay-element-fg-color: 240 240 240;
+}
+
+/* ---- Base (same selectors as the reveal.js themes) ---- */
+
+.reveal-viewport {
+	background: var(--r-background);
+	background-color: var(--r-background-color);
+}
+.reveal {
+	font-family: var(--r-main-font);
+	font-size: var(--r-main-font-size);
+	font-weight: 400;
+	color: var(--r-main-color);
+}
+.reveal ::selection {
+	color: var(--r-selection-color);
+	background: var(--r-selection-background-color);
+	text-shadow: none;
+}
+
+/* One left edge for every slide; content slides start at a fixed top so titles never jump */
+.reveal .slides { text-align: left; }
+.reveal .slides section,
+.reveal .slides section > section {
+	box-sizing: border-box;
+	line-height: 1.45;
+	font-weight: inherit;
+}
+.reveal .slides section:not(.stack) {
+	padding: 0 var(--red-edge);
+}
+.reveal .slides section:not(.stack):not(.center) {
+	padding-top: var(--red-top);
+}
+.reveal .slides section > :first-child { margin-top: 0; }
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+	margin: var(--r-heading-margin);
+	color: var(--r-heading-color);
+	font-family: var(--r-heading-font);
+	font-weight: var(--r-heading-font-weight);
+	line-height: var(--r-heading-line-height);
+	letter-spacing: var(--r-heading-letter-spacing);
+	text-transform: var(--r-heading-text-transform);
+	text-shadow: var(--r-heading-text-shadow);
+	text-wrap: balance;
+	word-wrap: break-word;
+}
+.reveal h1 { font-size: var(--r-heading1-size); color: var(--red-accent); }
+.reveal h2 { font-size: var(--r-heading2-size); margin-bottom: 32px; }
+.reveal h3 { font-size: var(--r-heading3-size); }
+.reveal h4 { font-size: var(--r-heading4-size); font-family: var(--r-main-font); font-weight: 700; letter-spacing: normal; }
+/* A ### right after the ## is the red subheading */
+.reveal h2 + h3 {
+	margin-top: -20px;
+	margin-bottom: 32px;
+	color: var(--red-accent);
+}
+.reveal h1:last-child, .reveal h2:last-child, .reveal h3:last-child,
+.reveal h4:last-child, .reveal h5:last-child, .reveal h6:last-child {
+	margin-bottom: 0;
+}
+
+/* Body text: left edge shared with the title, line length kept readable */
+.reveal p {
+	max-width: var(--red-measure);
+	margin: 0 0 var(--r-block-margin);
+	line-height: 1.45;
+}
+.reveal strong, .reveal b { font-weight: 700; }
+.reveal em { font-style: italic; }
+.reveal img, .reveal video, .reveal iframe { max-width: 100%; max-height: 95%; }
+.reveal img { margin: 0 0 var(--r-block-margin); }
+.reveal sup { vertical-align: super; font-size: smaller; }
+.reveal sub { vertical-align: sub; font-size: smaller; }
+.reveal small { display: inline-block; font-size: 0.6em; line-height: 1.2em; vertical-align: top; }
+.reveal small * { vertical-align: top; }
+
+/* Lists: markers hang in the margin, so list text lines up with paragraphs and titles */
+.reveal ul, .reveal ol, .reveal dl {
+	display: block;
+	max-width: var(--red-measure);
+	margin: 0 0 var(--r-block-margin);
+	padding: 0;
+	text-align: left;
+}
+.reveal ul { list-style: none; }
+.reveal li { position: relative; margin: 0 0 0.5em; }
+.reveal li:last-child { margin-bottom: 0; }
+.reveal ul > li::before {
+	content: "\25B8";
+	position: absolute;
+	left: -1.1em;
+	color: var(--red-accent);
+}
+.reveal ol { list-style: decimal outside; }
+.reveal ol > li { padding-left: 0.2em; }
+.reveal ol > li::marker { color: var(--red-accent); font-weight: 500; }
+.reveal li > ul, .reveal li > ol {
+	margin: 0.4em 0 0 1.1em;
+	font-size: 0.88em;
+}
+.reveal ul ul > li::before { content: "\2013"; color: var(--red-gray); }
+.reveal dt { font-weight: 700; }
+.reveal dd { margin: 0 0 0.5em 1.1em; }
+
+/* Quotes: large text, red mark hanging in the margin */
+.reveal blockquote {
+	position: relative;
+	max-width: 30em;
+	margin: 0 0 var(--r-block-margin);
+	padding: 0;
+	font-family: var(--r-heading-font);
+	font-size: 1.3em;
+	font-style: normal;
+	line-height: 1.35;
+	background: none;
+	box-shadow: none;
+}
+.reveal blockquote::before {
+	content: "\201C";
+	position: absolute;
+	top: -0.12em;
+	left: -0.62em;
+	font-size: 2.6em;
+	line-height: 1;
+	color: var(--red-accent);
+}
+.reveal blockquote p { max-width: none; margin: 0 0 0.6em; }
+.reveal blockquote p:last-child { margin-bottom: 0; }
+/* The last paragraph of a multi-paragraph quote is the attribution */
+.reveal blockquote p:last-child:not(:first-child) {
+	font-family: var(--r-main-font);
+	font-size: 0.62em;
+	color: var(--red-gray);
+}
+.reveal q { font-style: italic; }
+
+/* Code */
+.reveal pre {
+	position: relative;
+	display: block;
+	width: fit-content;
+	min-width: 60%;
+	max-width: 100%;
+	margin: 0 0 var(--r-block-margin);
+	font-family: var(--r-code-font);
+	font-size: 0.68em;
+	line-height: 1.45;
+	text-align: left;
+	word-wrap: break-word;
+	box-shadow: none;
+}
+.reveal code { font-family: var(--r-code-font); text-transform: none; tab-size: 2; }
+.reveal pre code { display: block; max-height: 420px; padding: 0.9em 1.2em; overflow: auto; word-wrap: normal; border-radius: 4px; }
+.reveal .code-wrapper { white-space: normal; }
+.reveal .code-wrapper code { white-space: pre; }
+.reveal :not(pre) > code {
+	padding: 0.05em 0.3em;
+	font-size: 0.9em;
+	background: var(--red-stripe);
+	border-radius: 3px;
+}
+
+/* Tables: thick header rule, striped rows, aligned to the left edge */
+.reveal table {
+	margin: 0 0 var(--r-block-margin);
+	border-collapse: collapse;
+	border-spacing: 0;
+	font-size: 0.8em;
+	font-variant-numeric: tabular-nums;
+}
+.reveal table th { font-weight: 500; }
+.reveal table th, .reveal table td {
+	padding: 0.5em 1.2em 0.5em 0.6em;
+	text-align: left;
+	border-bottom: 1px solid var(--red-line);
+}
+.reveal table thead th { border-bottom: 2px solid currentColor; }
+.reveal table tbody tr:nth-child(even) { background: var(--red-stripe); }
+.reveal table th[align=center], .reveal table td[align=center] { text-align: center; }
+.reveal table th[align=right], .reveal table td[align=right] { text-align: right; }
+.reveal table tbody tr:last-child th, .reveal table tbody tr:last-child td { border-bottom: none; }
+
+/* Links and controls */
+.reveal a { color: var(--r-link-color); text-decoration: underline; text-underline-offset: 0.15em; transition: color 0.15s; }
+.reveal a:hover { color: var(--r-link-color-hover); text-shadow: none; border: none; }
+.reveal .roll span:after { color: #fff; background: var(--r-link-color-dark); }
+.reveal .r-frame { border: 4px solid var(--r-main-color); box-shadow: none; }
+.reveal .controls { color: var(--red-accent); }
+.reveal .progress { color: var(--red-accent); background: rgba(0, 0, 0, 0.1); }
+.reveal .slide-number {
+	left: 16px;
+	right: auto;
+	bottom: 14px;
+	padding: 0;
+	color: var(--red-gray);
+	background: none;
+	font-family: var(--r-main-font);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+.reveal .slide-number a { text-decoration: none; }
+
+/* ---- Template details ---- */
+
+/* Thin vertical lines at the top-left and bottom-left of every slide */
+.reveal .slides::before,
+.reveal .slides::after {
+	content: "";
+	position: absolute;
+	left: 56px;
+	width: 1px;
+	height: 72px;
+	background: var(--red-ink);
+}
+.reveal .slides::before { top: 0; }
+.reveal .slides::after { bottom: 0; }
+.reveal.overview .slides::before,
+.reveal.overview .slides::after { display: none; }
+
+/* <p class="marker">Section name</p>: small red label. On content slides it sits above the
+   title without moving it; on .center slides it flows above the heading. */
+.reveal .slides section .marker {
+	max-width: none;
+	margin: 0 0 20px;
+	font-size: 0.6em;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--red-accent);
+}
+.reveal .slides section:not(.center) .marker {
+	position: absolute;
+	top: 56px;
+	left: var(--red-edge);
+}
+
+/* Title slide: <!-- .slide: class="title center" data-background-color="#ee0000" --> */
+.reveal .slides section.title h1 { max-width: 15em; margin-bottom: 24px; }
+.reveal .slides section.title h3 { font-size: 1.15em; }
+.reveal .slides section.title .muted { margin-top: 48px; font-size: 0.7em; }
+
+/* Section divider: <!-- .slide: class="divider center" --> with a ## and an optional ### */
+.reveal .slides section.divider h2 {
+	max-width: 15em;
+	margin-bottom: 24px;
+	font-size: 2.3em;
+	color: var(--red-accent);
+}
+.reveal .slides section.divider h2::before {
+	content: "";
+	display: block;
+	width: 96px;
+	height: 2px;
+	margin-bottom: 32px;
+	background: var(--red-accent);
+}
+.reveal .slides section.divider h2 + h3 { margin-top: 0; }
+
+/* <p class="big">42%</p>: headline number; <p class="muted">…</p>: small context line */
+.reveal .big {
+	margin: 0 0 8px;
+	font-family: var(--r-heading-font);
+	font-size: 4.6em;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--red-accent);
+}
+.reveal .muted {
+	font-size: 0.75em;
+	color: var(--red-gray);
+}
+
+/* ---- Dark slides: data-background-color="#151515", "#292929" or "#ee0000" ---- */
+
+.reveal .slides section.has-dark-background,
+.reveal .slides section.has-dark-background h1,
+.reveal .slides section.has-dark-background h2,
+.reveal .slides section.has-dark-background h3,
+.reveal .slides section.has-dark-background h4,
+.reveal .slides section.has-dark-background h5,
+.reveal .slides section.has-dark-background h6 {
+	color: #ffffff;
+}
+.reveal .slides section.has-dark-background .muted { color: rgba(255, 255, 255, 0.75); }
+.reveal .slides section.has-dark-background a { color: #92c5f9; }
+.reveal .slides section.has-dark-background :not(pre) > code { background: rgba(255, 255, 255, 0.1); }
+.reveal .slides section.has-dark-background blockquote p:last-child:not(:first-child) { color: rgba(255, 255, 255, 0.75); }
+.reveal .slides section.has-dark-background table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.06); }
+.reveal .slides section.has-dark-background table th,
+.reveal .slides section.has-dark-background table td { border-bottom-color: #4d4d4d; }
+.reveal.has-dark-background .slides::before,
+.reveal.has-dark-background .slides::after { background: #ffffff; }
+.reveal.has-dark-background .slide-number { color: rgba(255, 255, 255, 0.75); }
+.reveal.has-dark-background .controls,
+.reveal.has-dark-background .progress { color: #ffffff; }
+
+@media print {
+	.backgrounds { background-color: var(--r-background-color); }
+}
