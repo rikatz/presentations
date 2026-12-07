@@ -33,6 +33,18 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Generate presentation list
+        # Every <dir>/index.html is a reveal.js deck; link it by its <title>
+        run: |
+          {
+            echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Presentations</title></head><body><h1>Presentations</h1><ul>'
+            for f in */index.html; do
+              d=${f%/index.html}
+              t=$(sed -n 's:.*<title>\(.*\)</title>.*:\1:p' "$f" | head -n1)
+              echo "<li><a href=\"$d/\">${t:-$d}</a></li>"
+            done
+            echo '</ul></body></html>'
+          } > index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
