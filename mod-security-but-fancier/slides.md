@@ -116,6 +116,51 @@ Note:
 - 2024: a Trustwave transferiu o repositório para a OWASP em 2024-01-25 (owasp.org/www-project-modsecurity, linha do tempo de CVEs; anúncio no blog do CRS em 2024-01-15). Fim do suporte comercial da Trustwave em 2024-07-01, depois do fim de vendas em 2021-08-01 (blog SpiderLabs/LevelBlue, "Fare thee well ModSecurity").
 - A piada do título: a ideia tem mais de 20 anos e continua útil; o que envelheceu é o modelo de "módulo dentro do servidor web".
 
+--
+
+## Anos 2000? O PHP também
+
+<p class="big">67,7 %</p>
+
+<p class="muted">dos sites cuja linguagem no servidor é conhecida usam PHP (W3Techs, dezembro de 2026)</p>
+
+- Outubro de 2026: **php2shell**, corrupção de memória no tratamento de requisições
+- Novembro: mais **7 CVEs**, 6 críticos na avaliação da Red Hat
+- Do **RHEL 7 ao 10**, e o que usa pacotes do RHEL
+
+Note:
+- A piada: mod_security é tão anos 2000... quanto o PHP. E o PHP continua em toda parte, e continua recebendo CVE crítico. Coisa dos anos 2000 também é infraestrutura crítica.
+- 67,7 %: W3Techs, "PHP is used by 67.7% of all the websites whose server-side programming language we know" (w3techs.com/technologies/details/pl-php, consultado em 2026-12-08). Um site pode usar mais de uma linguagem; a versão 8 é 70,8 % desses sites, a 7 é 22,3 %, a 5 é 6,8 %.
+- php2shell: Red Hat RHSB-2026-013, "Request handling memory corruption - php (CVE-2026-109618, CVE-2026-109619, CVE-2026-115560)", publicado em 2026-10-21, impacto Important; RHEL 10, 9, 8 e 7 (no RHEL 7 só a CVE-2026-109619). PHP 8.5.12, 8.4.27, 8.3.36 e 8.2.35 corrigiram as duas primeiras (php.net, 2026-10-21).
+- Novembro: Red Hat RHSB-2026-020, "Multiple vulnerabilities - PHP", publicado em 2026-11-19, impacto Critical: 7 CVEs, 6 Critical e 1 Important (CVE-2026-129481). PHP 8.5.13, 8.4.28, 8.3.37 e 8.2.36, anunciados no php.net como "a security release" ("The highest severity is CRITICAL").
+- Afetados, segundo os bulletins: RHEL 10, 9, 8 e 7, containers baseados em RHEL e produtos que usam os canais do RHEL, como o OpenShift Container Platform.
+
+--
+
+## Entre o CVE e o patch, uma SecRule
+
+```apache
+# php2shell: o gatilho é um campo PHP_SESSION_UPLOAD_PROGRESS
+SecRule ARGS_NAMES "@streq PHP_SESSION_UPLOAD_PROGRESS" \
+    "id:1026109618,phase:2,t:none,deny,status:403,log"
+```
+
+- Testada no `coraza-rs`: **403** no gatilho, upload normal passa
+- No OpenShift, vira um `RuleSource` aplicado ao Gateway, **sem reiniciar nada**
+- É um **paliativo** enquanto o patch não chega, não o patch
+
+<p class="muted">A mesma regra está no PoC público <code>eness/php2shell</code> e nos guias da Zest Security e da GetPageSpeed</p>
+
+Note:
+- O pitch: o PHP está em toda parte, o CVE sai antes de o patch chegar em todo lugar, e um WAF na plataforma deixa aplicar uma regra no mesmo dia, para todas as aplicações atrás do Gateway. É isso que queremos oferecer no OpenShift.
+- Por que esse campo: o PHP2Shell chega ao callback de session.upload_progress por um campo multipart chamado PHP_SESSION_UPLOAD_PROGRESS. Bloquear o nome do campo corta esse caminho.
+- Regra: apache/modsecurity-php2shell.conf do github.com/eness/php2shell-CVE-2026-109618-CVE-2026-109619-PoC (o repositório não declara licença), baixada em 2026-12-08. No slide, sem o msg. A mesma regra, com outro id, está no guia da Zest Security (id 1096180, "tested" com ModSecurity/Coraza) e, como @rx (?i)^PHP_SESSION_UPLOAD_PROGRESS$, no da GetPageSpeed (id 1000100).
+- Teste (2026-12-08): coraza-rs main @ 85dd60b, RECOMMENDED_CONF + SecRuleEngine On + o arquivo do eness, sem mudanças. Resultado: campo PHP_SESSION_UPLOAD_PROGRESS em multipart → 403 pela 1026109618; o mesmo com name sem aspas → 403; o mesmo em urlencoded → 403; upload normal → passa. As regras da Zest e da GetPageSpeed deram o mesmo resultado; os extras delas também funcionaram (Zest 1096181, filename acima de 1023 bytes → 403; GetPageSpeed 1000101, nome de campo acima de 1024 bytes → 403). A 1000102 (byte NUL) não foi testada.
+- Se o php.ini mudou session.upload_progress.name, o nome na regra tem que mudar junto (nota do próprio arquivo do eness).
+- Por que não a regra do ikow/php2shell-poc: a regra dele para esse campo (9900100) procura em REQUEST_BODY, que o Coraza (Go e Rust) só preenche para urlencoded e raw, então não dispara em multipart; e o arquivo não carrega como está, por usar severity:'HIGH', que não existe em SecLang.
+- RuleSource e aplicação sem restart: CRDs do Coraza Kubernetes Operator, entregues ao Envoy por ECDS (Parte 4).
+- Limites, ditos pelos próprios guias: Zest, "Do not rely on any WAF alone" e "Attackers bypass WAFs by sending bodies the WAF and PHP read differently"; GetPageSpeed, "Edge rules are not a patch". Regras por nome de campo não cobrem todos os caminhos da CVE-2026-109618 e da CVE-2026-109619. Nenhuma fonte diz que essas regras cobrem os 7 CVEs de novembro.
+
 ---
 
 ## Coraza: o mesmo SecLang, em Go
